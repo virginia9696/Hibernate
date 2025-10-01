@@ -1,0 +1,31 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- JDBC connection settings for H2 file based DB -->
+        <property name="hibernate.connection.driver_class">org.h2.Driver</property>
+        <property name="hibernate.connection.url">jdbc:h2:file:./test;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE</property>
+        <property name="hibernate.connection.username">virginia</property>
+        <property name="hibernate.connection.password">virginia</property>
+
+        <!-- JDBC connection pool settings ... using built-in test pool -->
+        <property name="connection.pool_size">5</property>
+
+        <!-- Dialect for H2 -->
+        <property name="hibernate.dialect">org.hibernate.dialect.H2Dialect</property>
+
+        <!-- Automatically creates tables from entities -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Dev logging -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.jdbc.lob.non_contextual_creation">true</property>
+
+        <!-- Entities -->
+        <mapping class="com.endava.hibernate.UserAccount"/>
+        <mapping class="com.endava.hibernate.Product"/>
+
+    </session-factory>
+</hibernate-configuration>
